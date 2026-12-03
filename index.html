@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sydney on the Farm Direct · Order home baking</title>
+<meta name="description" content="Order home baking from Sydney on the Farm, a small farm kitchen near Devon, Alberta.">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icons/icon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Farm Direct">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="preload" href="fonts/Fraunces-SoftSemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NunitoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/products.json" as="fetch" crossorigin>
+<link rel="preload" href="img/badge-hero.webp" as="image" fetchpriority="high">
+<link rel="modulepreload" href="js/config.js">
+<link rel="modulepreload" href="js/api.js">
+<link rel="modulepreload" href="js/store.js">
+<link rel="stylesheet" href="css/app.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="demo-banner" class="demo-banner" role="status" hidden>Demo, orders aren't sent yet</div>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <img src="img/badge-clean.svg" alt="" width="40" height="40">
+    <span class="brand-name">Sydney <em>on the Farm</em></span> <span class="direct-tag">Direct</span>
+  </a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#/" data-tab="home">Home</a>
+    <a href="#/menu" data-tab="menu">Menu</a>
+    <a href="#/cart" data-tab="cart">Cart <span class="count" data-count hidden></span></a>
+    <a href="#/orders" data-tab="orders">My orders</a>
+    <a href="#/about" data-tab="about">Info</a>
+  </nav>
+  <button id="install-btn" class="btn btn-small btn-ghost install-btn" type="button" hidden>Install app</button>
+</header>
+<main id="main" tabindex="-1">
+  <noscript><p class="notice">This ordering app needs JavaScript. You can also order from <a href="https://sydneyonthefarm.ca/order.html">sydneyonthefarm.ca</a>.</p></noscript>
+  <div class="loading" aria-live="polite">Loading…</div>
+</main>
+<nav class="tabbar" aria-label="App">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg><span>Home</span></a>
+  <a href="#/menu" data-tab="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r="1.1"/><circle cx="14.5" cy="9.5" r="1.1"/><circle cx="12.5" cy="14.5" r="1.1"/><circle cx="8.8" cy="14.2" r=".8"/></svg><span>Menu</span></a>
+  <a href="#/cart" data-tab="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1.5 11.5h-13z"/><path d="M8.5 8a3.5 3.5 0 0 1 7 0"/></svg><span>Cart</span><span class="count" data-count hidden></span></a>
+  <a href="#/orders" data-tab="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4"/></svg><span>My orders</span></a>
+  <a href="#/about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg><span>Info</span></a>
+</nav>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
