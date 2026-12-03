@@ -1,6 +1,6 @@
 /* Sydney on the Farm Direct: customer ordering PWA. Vanilla ES modules, hash routing, no build step. */
 import { CONFIG } from './config.js';
-import { createOrder, getStatus, getMenu, isDemo } from './api.js';
+import { createOrder, getStatus, getMenu, isDemo, isOrderingClosed } from './api.js';
 import * as store from './store.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -160,6 +160,15 @@ function cartView() {
 function checkoutView() {
   const cart = store.getCart().filter(l => BY[l.product_id]);
   if (!cart.length) return cartView();
+  if (isOrderingClosed()) {
+    const email = CONFIG.CONTACT_EMAIL
+      ? `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`
+      : '<span class="ph">[contact email]</span>';
+    return `<a class="back" href="#/cart">‹ Cart</a><h1>Request your order</h1>
+    <div class="notice" role="status"><strong>Online ordering opens soon.</strong> We're still getting this form ready, so it can't send requests yet. Follow along or check back. In the meantime, please get in touch directly: ${email}.</div>
+    <aside class="card summary" aria-label="Order summary"><h2>Your order</h2><ul class="lines">${cart.map(l => { const p = BY[l.product_id], o = optLabel(p, l.option_id); return `<li><span>${l.quantity} × ${esc(p.name)}${o ? ' (' + esc(o) + ')' : ''}</span><span>${money(unitPrice(p, l.option_id))}</span></li>`; }).join('')}</ul><a class="small" href="#/cart">Edit cart</a></aside>
+    <p style="text-align:center;margin-top:.8rem"><a href="#/menu">Back to the menu</a></p>`;
+  }
   const me = store.getPref('customer', {}), min = minNeededBy();
   return `<a class="back" href="#/cart">‹ Cart</a><h1>Request your order</h1>
   ${isDemo() ? `<p class="notice ink"><b>Demo mode:</b> your order will only be saved on this device. Nothing is sent to Sydney yet.</p>` : ''}
@@ -280,7 +289,7 @@ function bind(r, a) {
     $$('[data-qty]').forEach(inp => inp.addEventListener('change', () => { store.setQty(+inp.dataset.qty, parseInt(inp.value, 10) || 0); route(); }));
     $$('[data-remove]').forEach(b => b.addEventListener('click', () => { store.setQty(+b.dataset.remove, 0); route(); toast('Removed from cart'); }));
   }
-  if (r === 'checkout') bindCheckout();
+  if (r === 'checkout' && $('#checkout')) bindCheckout();
   if (r === 'orders') {
     $$('[data-check]').forEach(b => b.addEventListener('click', () => checkStatus(b.dataset.check, b)));
     $$('[data-forget]').forEach(b => b.addEventListener('click', () => { if (confirm('Remove this order from this device? It will not cancel the order.')) { store.removeOrder(b.dataset.forget); route(); } }));
@@ -288,7 +297,8 @@ function bind(r, a) {
 }
 
 function bindCheckout() {
-  const f = $('#checkout'), v = id => ($('#' + id).value || '').trim();
+  const f = $('#checkout'); if (!f || isOrderingClosed()) return;
+  const v = id => ($('#' + id).value || '').trim();
   const err = (id, m) => { $('#' + id + '-err').textContent = m || ''; const el = $('#' + id); if (el) el.setAttribute('aria-invalid', m ? 'true' : 'false'); };
   f.addEventListener('input', e => { const id = e.target.id; if (id && $('#' + id + '-err')) err(id, ''); });
   f.addEventListener('submit', async e => {
@@ -316,6 +326,7 @@ function bindCheckout() {
       allergy_note: v('allergy') || null,
       acknowledgements: { home_kitchen_not_for_resale: true }
     };
+    if (isOrderingClosed()) { err('send', 'Online ordering opens soon. Follow along or check back.'); return; }
     if (!isDemo() && !navigator.onLine) { err('send', "You're offline. Your cart is saved, so try again when you're back online."); return; }
     const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
     try {

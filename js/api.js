@@ -2,18 +2,25 @@
  * - createOrder(payload): POST, Content-Type text/plain (a "simple" request, so no CORS preflight,
  *   which Apps Script can't answer). Body is JSON text. Expects {ok:true, order_id, status}.
  * - getStatus(orderId, email): GET ?action=status&order_id=..&email=.. Expects {ok:true, order_id, status, updated_at}.
- * With ENDPOINT empty the app runs in demo mode and nothing leaves the device.
+ * With ENDPOINT empty, checkout is closed unless demo mode is turned on (CONFIG.DEMO or ?demo=1).
  */
 import { CONFIG } from './config.js';
 
 export const STATUSES = ['Pending review', 'Accepted / in progress', 'Declined', 'Complete'];
-export const isDemo = () => !CONFIG.ENDPOINT;
+
+function demoQuery() {
+  try { return new URLSearchParams(location.search).get('demo') === '1'; } catch { return false; }
+}
+/* Explicit test flag only. An empty ENDPOINT no longer turns demo mode on. */
+export const isDemo = () => CONFIG.DEMO === true || demoQuery();
+export const isOrderingClosed = () => !CONFIG.ENDPOINT && !isDemo();
 
 function timeout(ms) {
   const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal;
 }
 
 export async function createOrder(payload) {
+  if (isOrderingClosed()) throw new Error('Online ordering is not open yet');
   if (isDemo()) {
     await new Promise(r => setTimeout(r, 400));
     return { ok: true, demo: true, order_id: payload.order_id, status: 'Pending review' };
@@ -37,7 +44,7 @@ export async function createOrder(payload) {
 const MENU_KEY = 'sotf_menu_cache_v1';
 const goodMenu = d => d && Array.isArray(d.products) && d.products.length && Array.isArray(d.categories);
 export async function getMenu() {
-  if (!isDemo() && CONFIG.MENU_FROM_ENDPOINT !== false) {
+  if (CONFIG.ENDPOINT && CONFIG.MENU_FROM_ENDPOINT !== false) {
     try {
       const u = new URL(CONFIG.ENDPOINT); u.searchParams.set('action', 'products');
       const res = await fetch(u.toString(), { redirect: 'follow', signal: timeout(8000) });
@@ -57,6 +64,7 @@ export async function getMenu() {
 
 export async function getStatus(orderId, email) {
   if (isDemo()) return { ok: true, demo: true, order_id: orderId, status: null };
+  if (!CONFIG.ENDPOINT) throw new Error('Online ordering is not open yet');
   const u = new URL(CONFIG.ENDPOINT);
   u.searchParams.set('action', 'status');
   u.searchParams.set('order_id', orderId);
