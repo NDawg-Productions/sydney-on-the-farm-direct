@@ -1,7 +1,7 @@
 /* Sydney on the Farm app settings. This is the only file you normally edit.
  *
  * ENDPOINT: the backend URL (for Google Apps Script: the web app URL ending in /exec).
- *   Leave it '' until the order system is on. Checkout then shows "Online ordering opens soon" and sends nothing.
+ *   Leave it '' until the order system is on. Checkout then shows "Online ordering coming soon" and sends nothing.
  * DEMO: set true, or add ?demo=1 to the URL, to test checkout without a backend. Orders stay on this device.
  *   Do not turn this on for the live site.
  */

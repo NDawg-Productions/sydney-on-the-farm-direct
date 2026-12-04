@@ -9,7 +9,7 @@ Installable web app for **Sydney on the Farm** (Parkland County, Alberta), serve
 - Preview locally: `python3 -m http.server 8080`, then open http://localhost:8080.
 
 ## Ordering
-`ENDPOINT` in `js/config.js` is **empty**, so checkout shows "Online ordering opens soon" and sends nothing. Customers can still browse the menu and add items to a cart. When the order system (Google Apps Script web app, `/exec` URL) is turned on, paste its URL into `ENDPOINT` (and into the main site's `ORDER_ENDPOINT`) and push. The request format is in `docs/ORDER_PAYLOAD.md`.
+`ENDPOINT` in `js/config.js` is **empty**, so the app shows "Online ordering coming soon" and sends nothing. Customers can still browse the menu. To request cookies in the meantime they can email hi@sydneyonthefarm.ca or message Instagram or Facebook. When the order system (Google Apps Script web app, `/exec` URL) is turned on, paste its URL into `ENDPOINT` (and into the main site's `ORDER_ENDPOINT`) and push. The request format is in `docs/ORDER_PAYLOAD.md`.
 
 To test checkout without a backend, set `DEMO: true` in `js/config.js` (don't leave this on for the live site) or open the app with `?demo=1`. In demo mode, orders stay on the device and a banner says they aren't sent.
 

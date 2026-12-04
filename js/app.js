@@ -48,8 +48,19 @@ const remainingAfterCart = (exceptIndex = -1) => {
   store.getCart().forEach((l, i) => { if (i === exceptIndex) return; const p = BY[l.product_id]; if (p) used += lineDozens(p, (p.options || []).find(x => x.id === l.option_id), l.quantity); });
   return roundQty(o.remaining_dozens - used);
 };
+const contactLinks = () => {
+  const email = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
+  const ig = `<a href="${esc(CONFIG.INSTAGRAM_URL)}" rel="noopener">Instagram</a>`;
+  const fb = `<a href="${esc(CONFIG.FACEBOOK_URL)}" rel="noopener">Facebook</a>`;
+  return { email, ig, fb, line: `email ${email} or message us on ${ig} or ${fb}` };
+};
+const comingSoonNotice = () => {
+  if (!isEndpointMissing()) return '';
+  return `<section class="notice" role="status"><b>Online ordering coming soon.</b> You can browse the menu now. To request cookies in the meantime, ${contactLinks().line}.</section>`;
+};
 const weekBanner = () => {
-  const o = DATA?.ordering; if (!o) return isEndpointMissing() ? '' : '';
+  if (isEndpointMissing()) return comingSoonNotice();
+  const o = DATA?.ordering; if (!o) return '';
   const cls = (o.paused || !o.in_window || o.sold_out) ? 'notice' : 'notice olive';
   return `<section class="${cls}" role="status"><b>${esc(o.message_short)}</b> ${esc(o.message)}</section>`;
 };
@@ -139,7 +150,7 @@ function homeView() {
     <div>
       <p class="script">Fresh from the farm kitchen</p>
       <h1>Home baking, made with love near Devon, Alberta</h1>
-      <p class="lede">Pick your treats, tell Sydney when you need them, and send an order request. She'll email you once she's confirmed she can bake it.</p>
+      <p class="lede">Small-batch cookies from Sydney's farm kitchen near Devon, Alberta. Browse the menu now — online ordering is coming soon.</p>
       <div class="hero-ctas"><a class="btn" href="#/menu">Browse the menu</a><a class="btn btn-ghost" href="#/orders">My orders</a></div>
     </div>
   </section>
@@ -221,14 +232,14 @@ function productView(slug) {
         ${p.availability === 'coming-soon' ? '' : `<li><b>Contains:</b> ${p.allergens ? ph(p.allergens) : 'Made in a kitchen that handles wheat, milk, eggs, nuts and soy. Ingredient list on request.'}</li>`}
         ${p.note ? `<li>${ph(p.note)}</li>` : ''}
       </ul>
-      ${can ? `<form id="add-form" novalidate>
+      ${can && !isEndpointMissing() ? `<form id="add-form" novalidate>
         ${!usesQtyStep(p) && opts.length ? `<fieldset><legend>Size</legend><div class="opts">${opts.map((o, i) => `<label class="opt"><input type="radio" name="opt" value="${esc(o.id)}" ${i ? '' : 'checked'}><span>${esc(o.label)} · ${money(o.price ?? p.price)}</span></label>`).join('')}</div></fieldset>`
           : `<p><b>Price:</b> ${money(p.price)}</p>`}
         ${qtyField(p)}
         <button class="btn btn-block" type="submit"${maxQtyForRemaining(p, null, remainingAfterCart()) < minQty(p) ? ' disabled' : ''}>Add to cart</button>
         <a class="btn btn-ghost btn-block" href="#/cart" style="margin-top:.5rem">View cart</a>
         <p class="small muted" style="margin-top:.6rem">Prices are confirmed by Sydney when she accepts your order.</p>
-      </form>` : `<p class="notice">${p.availability === 'seasonal' ? 'This seasonal treat is not on right now. Check back soon!' : 'This one is coming soon. Check back later!'}</p>`}
+      </form>` : (isEndpointMissing() ? comingSoonNotice() : `<p class="notice">${p.availability === 'seasonal' ? 'This seasonal treat is not on right now. Check back soon!' : 'This one is coming soon. Check back later!'}</p>`)}
     </div>
   </article>`;
 }
@@ -248,20 +259,23 @@ function cartView() {
   </li>`; }).join('')}</ul>
   <div class="totals"><span>Estimated total</span><span>${anyTBD ? money(null) : money(total)}</span></div>
   <p class="small muted">Sydney confirms the final total when she accepts your order. Nothing is charged in the app: she'll send payment details (Square) once your order is confirmed.</p>
-  ${closed ? `<p class="notice" role="status">${DATA.ordering ? `<b>${esc(DATA.ordering.message_short)}</b> ${esc(DATA.ordering.message)}` : 'Ordering is closed just now.'}</p>` : `<a class="btn btn-block" href="#/checkout">Request this order</a>`}
+  ${isEndpointMissing() ? comingSoonNotice() : (closed ? `<p class="notice" role="status">${DATA.ordering ? `<b>${esc(DATA.ordering.message_short)}</b> ${esc(DATA.ordering.message)}` : 'Ordering is closed just now.'}</p>` : `<a class="btn btn-block" href="#/checkout">Request this order</a>`)}
   <p style="text-align:center;margin-top:.8rem"><a href="#/menu">Keep browsing</a></p></div>`;
 }
 
 function checkoutView() {
   const cart = store.getCart().filter(l => BY[l.product_id]);
+  if (isEndpointMissing()) {
+    return `<a class="back" href="#/menu">‹ Menu</a><h1>Request your order</h1>
+    ${comingSoonNotice()}
+    <p style="text-align:center;margin-top:.8rem"><a href="#/menu">Back to the menu</a></p>`;
+  }
   if (!cart.length) return cartView();
   if (isOrderingClosed(DATA && DATA.ordering)) {
-    const email = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
     const o = DATA && DATA.ordering;
-    const title = o ? o.message_short : 'Online ordering opens soon.';
-    const body = o ? o.message : "We're still getting this form ready, so it can't send requests yet. Follow along or check back. In the meantime, please get in touch directly: ";
+    const notice = isEndpointMissing() ? comingSoonNotice() : `<div class="notice" role="status"><strong>${esc(o && o.message_short ? o.message_short : 'Ordering is closed just now.')}</strong> ${esc(o && o.message ? o.message : '')}</div>`;
     return `<a class="back" href="#/cart">‹ Cart</a><h1>Request your order</h1>
-    <div class="notice" role="status"><strong>${esc(title)}</strong> ${o ? esc(body) : body + email}</div>
+    ${notice}
     <aside class="card summary" aria-label="Order summary"><h2>Your order</h2><ul class="lines">${cart.map(l => { const p = BY[l.product_id], o = optLabel(p, l.option_id); return `<li><span>${l.quantity} × ${esc(p.name)}${o ? ' (' + esc(o) + ')' : ''}</span><span>${money(unitPrice(p, l.option_id))}</span></li>`; }).join('')}</ul><a class="small" href="#/cart">Edit cart</a></aside>
     <p style="text-align:center;margin-top:.8rem"><a href="#/menu">Back to the menu</a></p>`;
   }
@@ -342,6 +356,7 @@ function ordersView() {
 function aboutView() {
   const email = `<a href="mailto:${esc(CONFIG.CONTACT_EMAIL)}">${esc(CONFIG.CONTACT_EMAIL)}</a>`;
   return `<div class="narrow"><h1>About Sydney on the Farm <span class="direct-tag">Direct</span></h1>
+  ${comingSoonNotice()}
   <section class="card section"><p>Hi, I'm Sydney! I'm a mom of two, baking with love in my farm kitchen in Parkland County, near Devon, Alberta. I'm always exploring new recipes and perfecting my decorating skills. Baking comes first, with preserves, farm fresh eggs and handmade crafts to come.</p>
     <p><b>Contact:</b> ${email}</p>
     <p><b>Follow along:</b> <a href="${esc(CONFIG.INSTAGRAM_URL)}" rel="noopener">Instagram @sydneybakesonthefarm</a> · <a href="${esc(CONFIG.FACEBOOK_URL)}" rel="noopener">Facebook</a></p>
@@ -352,7 +367,7 @@ function aboutView() {
     <p>Delivery is for regular customers only: within Devon and Spruce Grove, on the route between the two towns, or in the Graminia area. Graminia is free. Devon or Spruce Grove is $10, free on orders over $50. Delivery pricing otherwise depends on distance.</p></section>
   <section class="card section"><h2>Home kitchen &amp; food safety</h2>
     <div class="legal"><p>Prepared in a home kitchen that is not subject to inspection.</p><p class="nfr">Not for resale.</p></div>
-    <p>Everything is baked to Alberta's rules for low-risk home-prepared food. Our kitchen handles wheat, milk, eggs, nuts and soy. Please tell us about allergies when you order.</p>
+    <p>Sydney bakes low-risk treats like cookies in her home kitchen. Our kitchen is not subject to inspection. It handles wheat, milk, eggs, nuts and soy. Please tell us about allergies when you order.</p>
     <a class="btn btn-ghost" href="${esc(CONFIG.DISCLAIMER_URL)}">Read the full disclaimer</a></section>
   <section class="card section" id="install"><h2>Install the app</h2>
     <h3>iPhone or iPad</h3>${iosSteps}
