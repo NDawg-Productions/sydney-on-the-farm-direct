@@ -13,7 +13,9 @@ function demoQuery() {
 }
 /* Explicit test flag only. An empty ENDPOINT no longer turns demo mode on. */
 export const isDemo = () => CONFIG.DEMO === true || demoQuery();
-export const isOrderingClosed = () => !CONFIG.ENDPOINT && !isDemo();
+export const isEndpointMissing = () => !CONFIG.ENDPOINT && !isDemo();
+/* Closed when the backend is not configured yet, or when the live menu says the weekly window is shut / sold out / paused. */
+export const isOrderingClosed = (ordering) => isEndpointMissing() || !!(ordering && ordering.open === false);
 
 function timeout(ms) {
   const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal;
@@ -34,7 +36,7 @@ export async function createOrder(payload) {
   });
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const data = await res.json().catch(() => ({}));
-  if (data.ok === false) throw new Error(data.error || 'Order was not accepted');
+  if (data.ok === false) throw new Error(data.message || data.error || 'Order was not accepted');
   return { ok: true, order_id: data.order_id || payload.order_id, status: data.status || 'Pending review' };
 }
 

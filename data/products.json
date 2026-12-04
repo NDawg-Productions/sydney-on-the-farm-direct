@@ -2,143 +2,180 @@
   "schema_version": 1,
   "currency": "CAD",
   "categories": [
-    {"id": "baking", "label": "Baking"},
-    {"id": "preserves", "label": "Preserves"},
-    {"id": "eggs", "label": "Farm fresh eggs"},
-    {"id": "crafts", "label": "Crafts"}
+    {
+      "id": "baking",
+      "label": "Baking"
+    },
+    {
+      "id": "preserves",
+      "label": "Preserves"
+    },
+    {
+      "id": "eggs",
+      "label": "Farm fresh eggs"
+    },
+    {
+      "id": "crafts",
+      "label": "Crafts"
+    }
   ],
   "products": [
     {
+      "slug": "chocolate-chip",
+      "name": "Chocolate Chip cookies",
+      "description": "Classic chocolate chip cookies, baked in Sydney's farm kitchen.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "available",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen"
+    },
+    {
+      "slug": "white-chocolate-chip",
+      "name": "White Chocolate Chip cookies",
+      "description": "White chocolate chip cookies, baked in Sydney's farm kitchen.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "available",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen"
+    },
+    {
+      "slug": "fun-fetti",
+      "name": "Fun Fetti cookies",
+      "description": "Fun, colourful Fun Fetti cookies, baked in Sydney's farm kitchen.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "available",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen"
+    },
+    {
+      "slug": "double-chocolate-chip",
+      "name": "Double Chocolate Chip cookies",
+      "description": "Double chocolate chip cookies for chocolate lovers, baked in Sydney's farm kitchen.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "available",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen"
+    },
+    {
+      "slug": "shortbread",
+      "name": "Shortbread cookies",
+      "description": "Seasonal shortbread cookies. Back when the season comes around.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "seasonal",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen",
+      "in_season": false
+    },
+    {
+      "slug": "sugar-cookies",
+      "name": "Sugar cookies",
+      "description": "Seasonal sugar cookies. Back when the season comes around.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "seasonal",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen",
+      "in_season": false
+    },
+    {
+      "slug": "mms-chocolate-chip",
+      "name": "M&M Chocolate Chip cookies",
+      "description": "Seasonal chocolate chip cookies with M&M's. Back when the season comes around.",
+      "photo": null,
+      "category": "baking",
+      "price": null,
+      "availability": "seasonal",
+      "options": [],
+      "allergens": null,
+      "note": null,
+      "dozens_per_unit": 1,
+      "min_qty": 0.5,
+      "qty_step": 0.5,
+      "unit": "dozen",
+      "in_season": false
+    },
+    {
+      "slug": "cake-pops",
+      "name": "Cake pops",
+      "description": "Cake pops are coming to the menu at a later date.",
+      "photo": null,
+      "photo_alt": null,
+      "category": "baking",
+      "price": null,
+      "availability": "coming-soon",
+      "options": [],
+      "unit": null,
+      "allergens": null,
+      "note": null
+    },
+    {
       "slug": "hockey-pops",
       "name": "Hockey Pops",
-      "description": "Chocolate-dipped cookie pops with tiny hand-made hockey details: skates, sticks, pucks and jerseys.",
+      "description": "Chocolate-dipped cookie pops with tiny hand-made hockey details. Coming to the menu at a later date.",
       "photo": "pops-rows",
       "photo_alt": "Rows of chocolate-dipped cookie pops decorated with hockey skates and jerseys",
       "category": "baking",
       "price": null,
-      "availability": "available",
+      "availability": "coming-soon",
       "options": [],
-      "unit": "[unit / pack size TBD]",
-      "allergens": null,
-      "note": null
-    },
-    {
-      "slug": "cookie-sandwiches",
-      "name": "Cookie sandwiches with a pink and blue swirl",
-      "description": "Homemade cookie sandwiches with a swirl of pink and blue icing.",
-      "photo": "cookie-swirl",
-      "photo_alt": "A cookie sandwich with a pink and blue swirl of icing, cooling on a rack",
-      "category": "baking",
-      "price": null,
-      "availability": "available",
-      "options": [],
-      "unit": "[unit / pack size TBD]",
-      "allergens": null,
-      "note": "[Confirm icing recipe is OK for Alberta low-risk home baking]"
-    },
-    {
-      "slug": "ginger-molasses-crinkle",
-      "name": "Ginger Molasses Crinkle cookies",
-      "description": "A holiday cookie with ginger and molasses.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
-      "allergens": null,
-      "note": null
-    },
-    {
-      "slug": "whipped-shortbread",
-      "name": "Whipped Shortbread cookies",
-      "description": "A holiday shortbread cookie made with four ingredients.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
-      "allergens": null,
-      "note": null
-    },
-    {
-      "slug": "rolled-shortbread",
-      "name": "Rolled Shortbread cookies",
-      "description": "Holiday rolled shortbread in a red, white and green pinwheel or sprinkle-edge style.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
-      "allergens": null,
-      "note": "[Confirm which styles to offer: pinwheel, sprinkle edge, or both]"
-    },
-    {
-      "slug": "peppermint-chocolate-crinkle",
-      "name": "Peppermint Chocolate Crinkle cookies",
-      "description": "A holiday chocolate crinkle cookie with peppermint.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
-      "allergens": null,
-      "note": null
-    },
-    {
-      "slug": "holiday-chocolate-chip-mm",
-      "name": "Holiday Chocolate Chip cookies with M&Ms",
-      "description": "A chocolate chip cookie with holiday M&Ms.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
-      "allergens": null,
-      "note": null
-    },
-    {
-      "slug": "double-chocolate-mm",
-      "name": "Double Chocolate M&M cookies",
-      "description": "A double chocolate cookie with M&Ms.",
-      "photo": null,
-      "category": "baking",
-      "price": null,
-      "availability": "seasonal",
-      "options": [
-        {"id": "6-pack", "label": "6-pack", "price": null},
-        {"id": "12-pack", "label": "12-pack", "price": null}
-      ],
+      "unit": null,
       "allergens": null,
       "note": null
     },
     {
       "slug": "custom-orders",
       "name": "Custom & themed orders",
-      "description": "Looking for something themed for a party or a gift? Tell us what you have in mind and we'll let you know if we can make it.",
+      "description": "Custom and themed treats are planned. Large orders will need about 2 weeks' notice.",
       "photo": "pops-tray",
       "photo_alt": "A tray of white-chocolate cookie pops decorated with small chocolate hockey shapes",
       "category": "baking",
       "price": null,
-      "availability": "available",
+      "availability": "coming-soon",
       "options": [],
-      "unit": "[lead time TBD]",
+      "unit": null,
       "allergens": null,
-      "note": "[Confirm custom orders are offered, and how much notice is needed]"
+      "note": "About 2 weeks' notice for large orders"
     },
     {
       "slug": "preserves",

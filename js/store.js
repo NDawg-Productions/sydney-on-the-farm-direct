@@ -16,7 +16,7 @@ export function addToCart(product_id, option_id, quantity) {
   if (hit) hit.quantity = Math.min(99, hit.quantity + quantity); else c.push({ product_id, option_id, quantity });
   setCart(c);
 }
-export function setQty(i, q) { const c = getCart(); if (!c[i]) return; if (q < 1) c.splice(i, 1); else c[i].quantity = Math.min(99, q); setCart(c); }
+export function setQty(i, q) { const c = getCart(); if (!c[i]) return; if (!(q > 0)) c.splice(i, 1); else c[i].quantity = Math.min(99, q); setCart(c); }
 
 export const getOrders = () => read(ORDERS, []);
 export function saveOrder(o) { const all = getOrders().filter(x => x.order_id !== o.order_id); all.unshift(o); write(ORDERS, all.slice(0, 50)); }

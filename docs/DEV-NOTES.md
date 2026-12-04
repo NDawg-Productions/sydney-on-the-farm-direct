@@ -27,9 +27,9 @@ Run it locally with `cd app && python3 -m http.server 8080`, then open http://lo
 | Setting | What it does |
 |---|---|
 | `ENDPOINT` | `''` means demo mode. For Google Apps Script, paste the deployed web app URL ending in `/exec`. The same URL goes in the main site's `site/assets/js/config.js` as `ORDER_ENDPOINT`. |
-| `MIN_LEAD_DAYS` | The earliest "needed by" date is today plus this many days (default **3**). |
-| `THIS_WEEK_SLUGS` | Product slugs for "What's baking this week". When it's empty, the seasonal items show with a placeholder note. |
-| `CONTACT_EMAIL` | Shown on the Info screen. Empty shows `[contact email TBD]`. |
+| `MIN_LEAD_DAYS` | The earliest "needed by" date is today plus this many days (now **0**; the Thursday pickup day (`PICKUP_DAY`) and the Friday to Tuesday window set the timing). Also `PICKUP_DAY` and `PICKUP_LOCATIONS`. |
+| `THIS_WEEK_SLUGS` | Product slugs for "What's baking this week". When it is empty, items ticked "Baking this week?" in the Sheet show, or else everything orderable. |
+| `CONTACT_EMAIL` | Shown on the Info screen. Set to `hi@sydneyonthefarm.ca`. Also `INSTAGRAM_URL` and `FACEBOOK_URL`. |
 | `MAIN_SITE_URL`, `DISCLAIMER_URL` | Links to the main site's disclaimer page. |
 
 The service worker fetches `config.js` and `products.json` from the network first, so changes reach customers on their next visit. After changing any **other** file, bump `VERSION` in `sw.js` (for example `sotf-direct-v2`) so installed apps pick it up.
